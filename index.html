@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rove Lab 5-Second Test</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Rove Lab design system tokens (from Figma: DESIGN SYSTEM) ===== */
+  :root {
+    color-scheme: light;
+
+    /* Neutral */
+    --neutral-100: #EBEBEB;
+    --neutral-300: #B8B8B8;
+    --neutral-500: #737373;
+    --neutral-700: #404040;
+    --neutral-900: #1A1A1A;
+
+    /* Primary: Fair Orchid */
+    --orchid-100: #EEE7EC;
+    --orchid-300: #DCCAD5;
+    --orchid-500: #D0B6C9;
+    --orchid-700: #A07D95;
+    --orchid-900: #6E4D63;
+
+    /* Feedback */
+    --error-500: #FF7B7B;
+    --error-700: #E85D5D;
+    --error-900: #C44242;
+
+    /* Spacing (4px base) */
+    --sp-3xs: 2px;  --sp-2xs: 4px;  --sp-xs: 8px;   --sp-sm: 12px;
+    --sp-md: 16px;  --sp-lg: 24px;  --sp-xl: 32px;  --sp-2xl: 48px;
+    --sp-3xl: 64px; --sp-4xl: 96px;
+
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+
+    --font-display: "Urbanist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--orchid-100);
+    color: var(--neutral-900);
+    font-family: var(--font-body);
+    font-size: 16px; line-height: 24px; font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  body.no-scroll { overflow: hidden; }
+  [hidden] { display: none !important; }
+
+  /* ===== Typography ===== */
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.5px;
+    color: var(--neutral-900);
+  }
+  h1 { font-size: 40px; line-height: 48px; }
+  h2 { font-size: 28px; line-height: 36px; letter-spacing: 0; }
+  h3 { font-size: 20px; line-height: 28px; letter-spacing: 0; }
+  p  { margin: 0; }
+  .text-xl { font-size: 18px; line-height: 28px; }
+  .text-md { font-size: 14px; line-height: 20px; }
+  .text-sm { font-size: 12px; line-height: 16px; }
+  .muted { color: var(--neutral-500); }
+  h1:focus, h2:focus { outline: none; }
+
+  /* ===== Layout ===== */
+  .shell {
+    max-width: 720px; margin: 0 auto;
+    padding: var(--sp-lg) var(--sp-md) var(--sp-3xl);
+  }
+  .brand { display: flex; align-items: center; padding: var(--sp-md) 0 var(--sp-lg); }
+  .brand img { width: 160px; height: auto; display: block; }
+
+  .card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: var(--sp-xl);
+    display: flex; flex-direction: column; gap: var(--sp-lg);
+  }
+  @media (max-width: 560px) {
+    .card { padding: var(--sp-lg) var(--sp-md); }
+    h1 { font-size: 32px; line-height: 40px; }
+  }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-sm); }
+  .steps li { display: flex; gap: var(--sp-md); align-items: flex-start; }
+  .steps .n {
+    flex: none; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--orchid-100); color: var(--orchid-900);
+    font-family: var(--font-display); font-weight: 700; font-size: 16px;
+    display: grid; place-items: center;
+  }
+  .steps .t { padding-top: var(--sp-2xs); }
+
+  .note {
+    background: var(--orchid-100); border-radius: var(--sp-xs);
+    padding: var(--sp-md); color: var(--neutral-700);
+  }
+
+  /* ===== Form fields ===== */
+  .field { display: flex; flex-direction: column; gap: var(--sp-xs); }
+  label, .label {
+    font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 24px;
+  }
+  .help { color: var(--neutral-500); font-size: 12px; line-height: 16px; }
+  .err  { color: var(--error-900); font-size: 12px; line-height: 16px; min-height: 16px; }
+  input[type="text"], textarea {
+    font-family: var(--font-body); font-size: 16px; line-height: 24px; color: var(--neutral-900);
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--neutral-700);
+    border-radius: var(--radius-sm);
+    padding: 0 var(--sp-md);
+    height: 48px;
+    outline: none;
+  }
+  textarea { height: auto; min-height: 120px; padding: var(--sp-sm) var(--sp-md); resize: vertical; }
+  input::placeholder, textarea::placeholder { color: var(--neutral-300); }
+  input:focus, textarea:focus { border-color: var(--neutral-900); box-shadow: 0 0 0 2px var(--neutral-900); }
+  .invalid input, .invalid textarea { border-color: var(--error-700); box-shadow: none; }
+  .invalid input:focus, .invalid textarea:focus { box-shadow: 0 0 0 2px var(--error-700); }
+
+  .words { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-sm); }
+  @media (max-width: 560px) { .words { grid-template-columns: 1fr; } }
+
+  /* ===== Buttons (Primary / Large desktop) ===== */
+  .btn {
+    font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 24px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    height: 48px; padding: 0 var(--sp-xl);
+    border-radius: var(--radius-sm); border: 1px solid var(--neutral-900);
+    background: var(--neutral-900); color: #fff; cursor: pointer;
+    align-self: flex-start;
+  }
+  .btn:hover { background: var(--neutral-700); border-color: var(--neutral-700); }
+  .btn:active { background: var(--neutral-500); border-color: var(--neutral-500); }
+  .btn:focus-visible { outline: 2px solid var(--neutral-500); outline-offset: 2px; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .btn.secondary { background: #fff; color: var(--neutral-900); }
+  .btn.secondary:hover { background: var(--neutral-100); }
+  @media (max-width: 560px) { .btn { width: 100%; align-self: stretch; height: 48px; } }
+
+  /* ===== Progress ===== */
+  .progress { display: flex; flex-direction: column; gap: var(--sp-xs); }
+  .progress .bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-xs); }
+  .progress .bars span { height: 4px; border-radius: 2px; background: var(--orchid-100); }
+  .progress .bars span.done { background: var(--orchid-500); }
+  .progress .bars span.now  { background: var(--orchid-900); }
+
+  /* ===== Stimulus stage ===== */
+  .stage { position: fixed; inset: 0; z-index: 100; background: #fff; }
+  .stage-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; }
+  .stage-scroll img { display: block; width: 100%; max-width: 1440px; margin: 0 auto; height: auto; user-select: none; -webkit-user-drag: none; }
+  .stage-bar { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: var(--orchid-100); z-index: 101; }
+  .stage-bar div { height: 100%; width: 100%; background: var(--neutral-900); transform-origin: left center; }
+  .stage-timer {
+    position: fixed; bottom: var(--sp-md); right: var(--sp-md); z-index: 101;
+    min-width: 40px; height: 40px; padding: 0 var(--sp-sm);
+    background: var(--neutral-900); color: #fff; opacity: .85;
+    border-radius: 20px; display: grid; place-items: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 18px;
+    pointer-events: none;
+  }
+
+  .status { padding: var(--sp-sm) var(--sp-md); border-radius: var(--sp-xs); background: var(--orchid-100); color: var(--neutral-700); }
+  .status.error { background: #FBDEDE; color: var(--error-900); }
+  .row { display: flex; gap: var(--sp-sm); flex-wrap: wrap; }
+  @media (max-width: 560px) { .row .btn { flex: 1 1 100%; } }
+  .demo-flag {
+    position: fixed; left: var(--sp-md); bottom: var(--sp-md); z-index: 50;
+    background: var(--neutral-900); color: #fff; border-radius: var(--sp-xs);
+    padding: var(--sp-xs) var(--sp-sm); font-size: 12px; line-height: 16px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="shell" id="shell">
+  <header class="brand">
+    <img src="images/logo-primary.png" alt="Rove Lab" width="240" height="32">
+  </header>
+
+  <!-- 1. Welcome -->
+  <main class="card" id="screen-welcome" hidden>
+    <div>
+      <p class="text-md muted" style="margin-bottom: var(--sp-xs)">Internal research · about 5 minutes</p>
+      <h1 id="welcome-title" tabindex="-1">5-second test</h1>
+    </div>
+    <p class="text-xl">Help us understand the first impression our pages make. You will see four pages, one at a time, for just a few seconds each.</p>
+
+    <ol class="steps">
+      <li><span class="n">1</span><span class="t">A page appears for <strong>5 seconds</strong>, then disappears. You can scroll while it is on screen.</span></li>
+      <li><span class="n">2</span><span class="t">Answer <strong>2 quick questions</strong> about what you just saw.</span></li>
+      <li><span class="n">3</span><span class="t">Repeat for 4 pages in total.</span></li>
+    </ol>
+
+    <div class="note text-md">
+      <strong>Answer as a first-time visitor.</strong> Try to forget what you know about our products and go with your gut feeling. There are no right or wrong answers. Please use a laptop or desktop and avoid distractions for the next few minutes.
+    </div>
+
+    <div class="field" id="field-name">
+      <label for="name">Your name</label>
+      <input type="text" id="name" autocomplete="name" maxlength="80" placeholder="First and last name">
+      <div class="err" id="err-name" role="alert"></div>
+    </div>
+
+    <div id="start-status" class="status error" hidden></div>
+    <button class="btn" id="btn-start" type="button">Start test</button>
+  </main>
+
+  <!-- 2. Ready screen (before each page) -->
+  <main class="card" id="screen-prep" hidden>
+    <div class="progress">
+      <div class="bars" id="prep-bars"></div>
+      <p class="text-md muted" id="prep-count"></p>
+    </div>
+    <h2 id="prep-title" tabindex="-1">Ready for the next page?</h2>
+    <p class="text-xl">It will stay on screen for <strong>5 seconds</strong>. Look at it as you would on a real visit, then it disappears.</p>
+    <div id="prep-status" class="status" hidden></div>
+    <button class="btn" id="btn-show" type="button" disabled>Show page</button>
+  </main>
+
+  <!-- 3. Questions -->
+  <main class="card" id="screen-quiz" hidden>
+    <div class="progress">
+      <div class="bars" id="quiz-bars"></div>
+      <p class="text-md muted" id="quiz-count"></p>
+    </div>
+    <h2 id="quiz-title" tabindex="-1">What did you see?</h2>
+
+    <form id="quiz-form" novalidate style="display:flex; flex-direction:column; gap: var(--sp-xl)">
+      <fieldset class="field" id="field-words" style="border:0; padding:0; margin:0; min-width:0">
+        <legend class="label" style="padding:0; margin-bottom: var(--sp-xs)">Pick three words that best describe these images and how they make you feel.</legend>
+        <div class="words">
+          <input type="text" id="w1" maxlength="30" autocomplete="off" aria-label="Word 1" placeholder="Word 1">
+          <input type="text" id="w2" maxlength="30" autocomplete="off" aria-label="Word 2" placeholder="Word 2">
+          <input type="text" id="w3" maxlength="30" autocomplete="off" aria-label="Word 3" placeholder="Word 3">
+        </div>
+        <div class="help">One word per box.</div>
+        <div class="err" id="err-words" role="alert"></div>
+      </fieldset>
+
+      <div class="field" id="field-intent">
+        <label for="intent">How likely are you to keep scrolling or click to explore these products?</label>
+        <textarea id="intent" maxlength="600" placeholder="Write your answer here"></textarea>
+        <div class="help">Answer in your own words and tell us why.</div>
+        <div class="err" id="err-intent" role="alert"></div>
+      </div>
+
+      <button class="btn" id="btn-next" type="submit">Next</button>
+    </form>
+  </main>
+
+  <!-- 4. Done -->
+  <main class="card" id="screen-done" hidden>
+    <h1 id="done-title" tabindex="-1">Thank you!</h1>
+    <p class="text-xl" id="done-text">Your answers have been saved. You can close this tab.</p>
+    <div id="done-status" class="status" hidden></div>
+    <div class="row">
+      <button class="btn" id="btn-retry" type="button" hidden>Try sending again</button>
+      <button class="btn secondary" id="btn-download" type="button" hidden>Download my answers</button>
+    </div>
+  </main>
+</div>
+
+<!-- Stimulus -->
+<div class="stage" id="stage" hidden aria-hidden="true">
+  <div class="stage-bar"><div id="stage-fill"></div></div>
+  <div class="stage-timer" id="stage-timer">5</div>
+  <div class="stage-scroll" id="stage-scroll"><img id="stage-img" alt="" draggable="false"></div>
+</div>
+
+<div class="demo-flag" id="demo-flag" hidden>Demo mode: answers are saved only in this browser</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ================= CONFIG ================= */
+  const CONFIG = {
+    // Paste the Google Apps Script Web App URL here (ends in /exec).
+    // Leave empty to run in demo mode (answers stay in this browser only).
+    ENDPOINT: "",
+    EXPOSURE_MS: 5000,
+    STORAGE_KEY: "rl5s_state_v1",
+    IMAGE_DIR: "images/"
+  };
+
+  const PAGES = [
+    { id: "sofa-beds",  label: "Sofa Beds" },
+    { id: "sectionals", label: "Sectionals" },
+    { id: "m1",         label: "M1 Collection" },
+    { id: "s8",         label: "S8 Collection" }
+  ];
+  const VERSIONS = ["current", "new"];
+
+  /* ================= helpers ================= */
+  const $ = (s) => document.querySelector(s);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const imgUrl = (page, version) => `${CONFIG.IMAGE_DIR}${page}-${version}.jpg`;
+  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY)); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(v)); } catch (e) {} },
+    clear() { try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) {} }
+  };
+
+  if (new URLSearchParams(location.search).has("reset")) store.clear();
+
+  let S = store.get();                // persisted state
+  const save = () => store.set(S);
+  let preloaded = false;
+
+  /* ================= screens ================= */
+  const SCREENS = ["welcome", "prep", "quiz", "done"];
+  function show(name, focusSel) {
+    SCREENS.forEach((s) => { $("#screen-" + s).hidden = s !== name; });
+    window.scrollTo(0, 0);
+    const f = $(focusSel);
+    if (f) f.focus({ preventScroll: true });
+  }
+
+  function renderBars(el, idx, shown) {
+    el.innerHTML = "";
+    PAGES.forEach((_, i) => {
+      const s = document.createElement("span");
+      if (i < idx || (i === idx && shown === "done")) s.className = "done";
+      else if (i === idx) s.className = "now";
+      el.appendChild(s);
+    });
+  }
+
+  /* ================= network ================= */
+  async function api(payload) {
+    // No custom headers: keeps the request "simple" so Apps Script needs no CORS preflight.
+    const res = await fetch(CONFIG.ENDPOINT, { method: "POST", body: JSON.stringify(payload), redirect: "follow" });
+    const json = await res.json();
+    if (!json || json.ok !== true) throw new Error((json && json.error) || "Request failed");
+    return json;
+  }
+
+  async function getAssignments(pid, name) {
+    if (CONFIG.ENDPOINT) {
+      for (let i = 0; i < 3; i++) {
+        try {
+          const j = await api({ action: "assign", participantId: pid, name });
+          const ok = PAGES.every((p) => VERSIONS.includes(j.assignments && j.assignments[p.id]));
+          if (ok) return { map: j.assignments, source: "server" };
+        } catch (e) { /* retry */ }
+        await sleep(600 * (i + 1));
+      }
+    }
+    const map = {};
+    PAGES.forEach((p) => { map[p.id] = Math.random() < 0.5 ? "current" : "new"; });
+    return { map, source: CONFIG.ENDPOINT ? "local-fallback" : "local" };
+  }
+
+  async function sendResult(r) {
+    if (!CONFIG.ENDPOINT) { r.sent = true; return true; }
+    try { await api({ action: "response", row: r.row }); r.sent = true; return true; }
+    catch (e) { return false; }
+  }
+
+  async function flushPending() {
+    let allOk = true;
+    for (const r of S.results) {
+      if (!r.sent) { const ok = await sendResult(r); if (!ok) allOk = false; }
+    }
+    save();
+    return allOk;
+  }
+
+  /* ================= preload ================= */
+  async function preloadAssigned() {
+    const jobs = PAGES.map((p) => {
+      const im = new Image();
+      im.src = imgUrl(p.id, S.assign[p.id]);
+      return im.decode ? im.decode().catch(() => {}) : new Promise((r) => { im.onload = im.onerror = r; });
+    });
+    await Promise.all(jobs);
+    preloaded = true;
+  }
+
+  /* ================= flow ================= */
+  const curPage = () => PAGES.find((p) => p.id === S.order[S.idx]);
+
+  async function onStart() {
+    const nameEl = $("#name");
+    const name = nameEl.value.trim().replace(/\s+/g, " ");
+    $("#field-name").classList.toggle("invalid", name.length < 2);
+    $("#err-name").textContent = name.length < 2 ? "Please enter your name." : "";
+    if (name.length < 2) { nameEl.focus(); return; }
+
+    const btn = $("#btn-start");
+    btn.disabled = true; btn.textContent = "Starting…";
+    $("#start-status").hidden = true;
+
+    const pid = uid();
+    const { map, source } = await getAssignments(pid, name);
+    S = {
+      pid, name, assign: map, assignSource: source,
+      order: shuffle(PAGES.map((p) => p.id)),
+      idx: 0, phase: "prep", results: [], exposures: {}, exposureMs: {}, maxScroll: {},
+      startedAt: new Date().toISOString(), done: false
+    };
+    save();
+    btn.disabled = false; btn.textContent = "Start test";
+    goPrep();
+  }
+
+  async function goPrep(notice) {
+    S.phase = "prep"; save();
+    const pg = curPage();
+    renderBars($("#prep-bars"), S.idx);
+    $("#prep-count").textContent = `Page ${S.idx + 1} of ${PAGES.length}`;
+    const st = $("#prep-status");
+    st.hidden = !notice; st.textContent = notice || "";
+    const btn = $("#btn-show");
+    show("prep", "#prep-title");
+    if (!preloaded) {
+      btn.disabled = true; btn.textContent = "Loading…";
+      await preloadAssigned();
+    }
+    btn.disabled = false; btn.textContent = "Show page";
+    btn.focus({ preventScroll: true });
+  }
+
+  function runExposure() {
+    return new Promise(async (resolve) => {
+      const pg = curPage();
+      const img = $("#stage-img");
+      const stage = $("#stage");
+      const scroller = $("#stage-scroll");
+      const fill = $("#stage-fill");
+      const timer = $("#stage-timer");
+
+      img.src = imgUrl(pg.id, S.assign[pg.id]);
+      try { await img.decode(); } catch (e) {}
+
+      S.exposures[pg.id] = (S.exposures[pg.id] || 0) + 1; save();
+
+      stage.hidden = false;
+      document.body.classList.add("no-scroll");
+      scroller.scrollTop = 0;
+      fill.style.transform = "scaleX(1)";
+      timer.textContent = Math.ceil(CONFIG.EXPOSURE_MS / 1000);
+
+      let maxScroll = 0, aborted = false, raf;
+      const onScroll = () => { if (scroller.scrollTop > maxScroll) maxScroll = scroller.scrollTop; };
+      const onVis = () => { if (document.hidden) aborted = true; };
+      scroller.addEventListener("scroll", onScroll, { passive: true });
+      document.addEventListener("visibilitychange", onVis);
+
+      // Wait until the image is actually painted, then start the clock.
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const t0 = performance.now();
+
+      const tick = (now) => {
+        const elapsed = now - t0;
+        const left = Math.max(0, CONFIG.EXPOSURE_MS - elapsed);
+        fill.style.transform = `scaleX(${left / CONFIG.EXPOSURE_MS})`;
+        timer.textContent = Math.max(1, Math.ceil(left / 1000));
+        if (aborted || left <= 0) {
+          scroller.removeEventListener("scroll", onScroll);
+          document.removeEventListener("visibilitychange", onVis);
+          stage.hidden = true;
+          img.removeAttribute("src");
+          document.body.classList.remove("no-scroll");
+          resolve({ ms: Math.round(performance.now() - t0), maxScroll: Math.round(maxScroll), aborted });
+          return;
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    });
+  }
+
+  async function onShow() {
+    const btn = $("#btn-show");
+    btn.disabled = true;
+    const pg = curPage();
+    const res = await runExposure();
+    if (res.aborted) {
+      btn.disabled = false;
+      goPrep("The page was hidden because you switched tabs. Stay on this tab and we will show it again.");
+      return;
+    }
+    S.exposureMs[pg.id] = res.ms;
+    S.maxScroll[pg.id] = res.maxScroll;
+    goQuiz();
+  }
+
+  let quizShownAt = 0;
+  function goQuiz() {
+    S.phase = "quiz"; save();
+    renderBars($("#quiz-bars"), S.idx);
+    $("#quiz-count").textContent = `Page ${S.idx + 1} of ${PAGES.length}`;
+    ["w1", "w2", "w3", "intent"].forEach((id) => { $("#" + id).value = ""; });
+    ["#field-words", "#field-intent"].forEach((s) => $(s).classList.remove("invalid"));
+    $("#err-words").textContent = ""; $("#err-intent").textContent = "";
+    $("#btn-next").textContent = S.idx === PAGES.length - 1 ? "Finish" : "Next";
+    $("#btn-next").disabled = false;
+    show("quiz", "#w1");
+    quizShownAt = performance.now();
+  }
+
+  const clean = (s) => s.trim().replace(/\s+/g, " ");
+
+  async function onSubmitQuiz(ev) {
+    ev.preventDefault();
+    const words = ["w1", "w2", "w3"].map((id) => clean($("#" + id).value));
+    const intent = clean($("#intent").value);
+
+    const wordsBad = words.some((w) => w.length === 0);
+    const intentBad = intent.length < 3;
+    $("#field-words").classList.toggle("invalid", wordsBad);
+    $("#err-words").textContent = wordsBad ? "Please fill in all three words." : "";
+    $("#field-intent").classList.toggle("invalid", intentBad);
+    $("#err-intent").textContent = intentBad ? "Please write a short answer." : "";
+    if (wordsBad) {
+      const emptyId = ["w1", "w2", "w3"].find((id) => !$("#" + id).value.trim());
+      $("#" + emptyId).focus();
+      return;
+    }
+    if (intentBad) { $("#intent").focus(); return; }
+
+    const btn = $("#btn-next");
+    btn.disabled = true;
+
+    const pg = curPage();
+    const row = {
+      participantId: S.pid,
+      name: S.name,
+      page: pg.id,
+      version: S.assign[pg.id],
+      position: S.idx + 1,
+      word1: words[0], word2: words[1], word3: words[2],
+      intent,
+      exposureMs: S.exposureMs[pg.id] || 0,
+      exposures: S.exposures[pg.id] || 1,
+      maxScrollPx: S.maxScroll[pg.id] || 0,
+      answerTimeS: Math.round((performance.now() - quizShownAt) / 100) / 10,
+      viewport: `${window.innerWidth}x${window.innerHeight}`,
+      assignSource: S.assignSource,
+      userAgent: navigator.userAgent
+    };
+    const rec = { row, sent: false };
+    S.results.push(rec); save();
+    sendResult(rec).then(save);   // fire and forget; flushed again at the end
+
+    if (S.idx < PAGES.length - 1) {
+      S.idx += 1; save();
+      goPrep();
+    } else {
+      finish();
+    }
+  }
+
+  async function finish() {
+    S.phase = "done"; save();
+    show("done", "#done-title");
+    $("#done-title").textContent = `Thank you, ${S.name.split(" ")[0]}!`;
+    $("#done-text").textContent = "Saving your answers…";
+    $("#btn-retry").hidden = true; $("#btn-download").hidden = true;
+    const ok = await flushPending();
+    if (ok) {
+      S.done = true; save();
+      $("#done-text").textContent = CONFIG.ENDPOINT
+        ? "Your answers have been saved. You can close this tab."
+        : "Demo mode: your answers were stored only in this browser.";
+      $("#done-status").hidden = true;
+      $("#btn-download").hidden = CONFIG.ENDPOINT ? true : false;
+    } else {
+      $("#done-text").textContent = "We could not save all of your answers.";
+      const st = $("#done-status");
+      st.hidden = false; st.className = "status error";
+      st.textContent = "Check your connection and try again. If it keeps failing, download your answers and send the file to the research team.";
+      $("#btn-retry").hidden = false; $("#btn-download").hidden = false;
+    }
+  }
+
+  function downloadAnswers() {
+    const blob = new Blob([JSON.stringify({ participant: S.name, results: S.results.map((r) => r.row) }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "rovelab-5s-test-answers.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  /* ================= boot ================= */
+  $("#btn-start").addEventListener("click", onStart);
+  $("#name").addEventListener("keydown", (e) => { if (e.key === "Enter") onStart(); });
+  $("#btn-show").addEventListener("click", onShow);
+  $("#quiz-form").addEventListener("submit", onSubmitQuiz);
+  $("#btn-retry").addEventListener("click", finish);
+  $("#btn-download").addEventListener("click", downloadAnswers);
+  $("#demo-flag").hidden = !!CONFIG.ENDPOINT;
+
+  if (S && S.done) {
+    show("done", "#done-title");
+    $("#done-title").textContent = `Thank you, ${S.name.split(" ")[0]}!`;
+    $("#done-text").textContent = "You have already completed this test. Thanks for taking part.";
+    $("#btn-download").hidden = CONFIG.ENDPOINT ? true : false;
+  } else if (S && S.phase === "quiz" && S.exposureMs && S.exposureMs[S.order[S.idx]] != null) {
+    goQuiz();
+  } else if (S && S.phase === "prep") {
+    goPrep();
+  } else if (S && S.phase === "done") {
+    finish();
+  } else {
+    show("welcome", "#welcome-title");
+  }
+})();
+</script>
+</body>
+</html>
